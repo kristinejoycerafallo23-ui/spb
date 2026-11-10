@@ -3,17 +3,149 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Employment | Saratoga Premier Builders</title>
-<meta name="description" content="Employment for Saratoga Premier Builders.">
-<link rel="canonical" href="https://saratogapremierbuilders.com/employment">
+<title>Careers | Saratoga Premier Builders</title>
+<meta name="description" content="Join the Saratoga Premier Builders team. Apply online in about 5 minutes and upload your résumé.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/styles.css">
+<style>
+/* Careers page only: every rule is scoped to #careers */
+#careers{font-family:'Inter',sans-serif;color:var(--ink);line-height:1.6}
+#careers *{box-sizing:border-box}
+#careers h1,#careers h2,#careers h3,#careers p,#careers ol,#careers ul,#careers fieldset{margin:0;padding:0}
+#careers [hidden]{display:none!important}
+#careers .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+#careers h1,#careers h2,#careers h3{font-family:'Space Grotesk','Inter',sans-serif}
+#careers section{padding:0}
+#careers .ca-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 28px;border-radius:2px;font:600 15px 'Space Grotesk','Inter',sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,background .2s,box-shadow .2s;white-space:nowrap}
+#careers .ca-btn:active{transform:scale(.98)}
+#careers .ca-gold{background:var(--gold);color:#fff}
+#careers .ca-gold:hover{background:var(--gold-d)}
+#careers .ca-navy{background:var(--navy);color:#fff}
+#careers .ca-navy:hover{background:var(--navy-2);box-shadow:0 8px 20px rgba(3,43,74,.25)}
+#careers .ca-ghost{background:transparent;color:var(--slate)}
+#careers .ca-ghost:hover{color:var(--navy)}
+#careers{--navy:#032B4A; --navy-2:#021D30; --gold:#8B6F47; --gold-d:#7A5F3C; --gold-lt:#C9AE85; --ink:#202326; --slate:#6B6459; --tint:#F5F2EC; --gold-tint:#F5F2EC; --line:#E3DDD1; --r:4px;}
+#careers .ca-hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+#careers .ca-hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-12deg,rgba(255,255,255,.03) 0 28px,transparent 28px 56px)}
+#careers .ca-hero .wrap{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;padding-top:190px;padding-bottom:130px}
+#careers .ca-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(201,174,133,.14);color:var(--gold-lt);font-size:13px;font-weight:600;padding:7px 14px;border-radius:99px;margin-bottom:22px}
+#careers .ca-tag i{width:7px;height:7px;border-radius:50%;background:var(--gold-lt);display:block;box-shadow:0 0 0 4px rgba(201,174,133,.25)}
+#careers .ca-hero h1{font-size:clamp(36px,5vw,58px);line-height:1.06;font-weight:800;letter-spacing:-.025em}
+#careers .ca-hero h1 span{color:var(--gold-lt)}
+#careers .ca-hero p{font-size:18px;color:rgba(255,255,255,.78);max-width:520px;margin:20px 0 32px}
+#careers .ca-hero-actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+#careers .ca-hero-actions small{color:rgba(255,255,255,.65);font-size:14px;display:flex;align-items:center;gap:8px}
+#careers .perks{list-style:none;display:grid;gap:14px}
+#careers .perks li{display:flex;gap:16px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--r);padding:18px 20px}
+#careers .perks .ic{flex-shrink:0;width:42px;height:42px;border-radius:2px;background:var(--gold);color:#fff;display:grid;place-items:center}
+#careers .perks b{display:block;font-size:16px}
+#careers .perks span{font-size:14px;color:rgba(255,255,255,.7)}
+#careers .apply{background:var(--tint);padding:0 0 96px}
+#careers .app{max-width:780px;margin:-72px auto 0;background:#fff;border-radius:4px;box-shadow:0 24px 60px rgba(3,43,74,.14);position:relative;overflow:hidden}
+#careers .app-head{padding:28px 40px 0}
+#careers .app-head h2{font-size:24px;color:var(--navy);font-weight:800;letter-spacing:-.01em}
+#careers .app-head p{color:var(--slate);font-size:15px;margin-top:2px}
+#careers .progress{display:flex;gap:8px;margin:24px 0 0;list-style:none}
+#careers .progress li{flex:1}
+#careers .progress .bar{height:5px;border-radius:99px;background:var(--line);overflow:hidden}
+#careers .progress .bar::after{content:"";display:block;height:100%;width:0;background:var(--gold);transition:width .35s}
+#careers .progress li.done .bar::after,#careers .progress li.active .bar::after{width:100%}
+#careers .progress li.active .bar::after{background:var(--navy)}
+#careers .progress small{display:block;font-size:12px;font-weight:600;color:#A0A8B8;margin-top:8px;transition:color .2s}
+#careers .progress li.active small,#careers .progress li.done small{color:var(--navy)}
+#careers .step{display:none;padding:32px 40px 8px;animation:in .35s ease}
+#careers .step.active{display:block}
+@keyframes in{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+#careers .step h3{font-size:21px;color:var(--navy);font-weight:700;letter-spacing:-.01em}
+#careers .step .sub{color:var(--slate);font-size:15px;margin:4px 0 24px}
+#careers .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+#careers .tile{position:relative;cursor:pointer}
+#careers .tile input{position:absolute;opacity:0;pointer-events:none}
+#careers .tile div{height:100%;border:1.5px solid var(--line);border-radius:4px;padding:18px 14px;display:flex;flex-direction:column;align-items:flex-start;gap:12px;transition:all .18s;background:#fff}
+#careers .tile svg{width:28px;height:28px;color:var(--navy)}
+#careers .tile span{font-size:14.5px;font-weight:600;line-height:1.3}
+#careers .tile:hover div{border-color:#C9D0DC;transform:translateY(-2px);box-shadow:0 6px 16px rgba(14,33,64,.07)}
+#careers .tile input:checked + div{border-color:var(--navy);background:var(--navy);color:#fff}
+#careers .tile input:checked + div svg{color:var(--gold-lt)}
+#careers .tile input:focus-visible + div{outline:3px solid rgba(139,111,71,.5);outline-offset:2px}
+#careers .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+#careers .field{margin-bottom:18px}
+#careers .field.full{grid-column:1/-1}
+#careers label.l{display:block;font-size:13.5px;font-weight:600;margin-bottom:7px}
+#careers label.l em{font-style:normal;color:var(--slate);font-weight:400}
+#careers input[type=text],#careers input[type=email],#careers input[type=tel],#careers input[type=date],#careers select,#careers textarea{width:100%;font:inherit;font-size:15.5px;color:var(--ink);padding:13px 15px;border:1.5px solid var(--line);border-radius:2px;background:#fff;transition:border .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
+#careers select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23142C52' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 15px center;padding-right:40px}
+#careers textarea{min-height:104px;resize:vertical}
+#careers input:focus,#careers select:focus,#careers textarea:focus{outline:0;border-color:var(--navy);box-shadow:0 0 0 4px rgba(20,44,82,.08)}
+#careers .invalid{border-color:#D4483B!important;box-shadow:0 0 0 4px rgba(212,72,59,.08)!important}
+#careers .pills{display:flex;flex-wrap:wrap;gap:9px}
+#careers .pill{cursor:pointer;position:relative}
+#careers .pill input{position:absolute;opacity:0;pointer-events:none}
+#careers .pill span{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border:1.5px solid var(--line);border-radius:99px;font-size:14px;font-weight:500;transition:all .15s;background:#fff;user-select:none}
+#careers .pill:hover span{border-color:#C9D0DC}
+#careers .pill input:checked + span{background:var(--gold-tint);border-color:var(--gold);color:var(--navy);font-weight:600}
+#careers .pill input:checked + span::before{content:"✓";font-size:12px;color:var(--gold-d);font-weight:800}
+#careers .pill input:focus-visible + span{outline:3px solid rgba(20,44,82,.25);outline-offset:2px}
+#careers .seg .pill input:checked + span{background:var(--navy);border-color:var(--navy);color:#fff}
+#careers .seg .pill input:checked + span::before{color:var(--gold-lt)}
+#careers .grp{margin-bottom:22px}
+#careers .sk-group{background:var(--tint);border-radius:4px;padding:14px 16px;margin-bottom:10px}
+#careers .sk-group small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-d);margin-bottom:10px}
+#careers .grp.err .pills span{border-color:#E8A49D}
+#careers .drop{position:relative;border:2px dashed #CBD2DE;border-radius:var(--r);background:var(--tint);padding:36px 24px;text-align:center;transition:.2s;cursor:pointer}
+#careers .drop:hover,#careers .drop.over{border-color:var(--gold);background:var(--gold-tint)}
+#careers .drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+#careers .drop .up{width:52px;height:52px;margin:0 auto 12px;border-radius:50%;background:var(--navy);color:var(--gold-lt);display:grid;place-items:center}
+#careers .drop b{color:var(--navy)}
+#careers .drop small{display:block;color:var(--slate);font-size:13px;margin-top:4px}
+#careers .drop.has{border-style:solid;border-color:var(--navy);background:#fff}
+#careers .file{display:none;align-items:center;gap:12px;text-align:left;justify-content:center}
+#careers .drop.has .file{display:flex}
+#careers .drop.has .empty{display:none}
+#careers .file .doc{width:40px;height:40px;border-radius:8px;background:var(--gold-tint);color:var(--gold-d);display:grid;place-items:center;font-size:11px;font-weight:800}
+#careers .file b{display:block;font-size:14.5px;word-break:break-all}
+#careers .file small{margin:0}
+#careers .check{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--slate);cursor:pointer;margin-top:20px}
+#careers .check input{margin-top:3px;width:18px;height:18px;accent-color:var(--navy);flex-shrink:0}
+#careers .hint{font-size:13px;color:var(--slate)}
+#careers .msg{color:#D4483B;font-size:13.5px;margin-top:8px;min-height:0}
+#careers .app-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 40px 32px;border-top:1px solid var(--line);margin-top:24px}
+#careers .app-foot .count{font-size:13px;color:var(--slate);font-weight:500}
+#careers .app-foot .btns{display:flex;gap:8px;margin-left:auto}
+#careers .hp{position:absolute;left:-9999px}
+#careers .done-screen{display:none;text-align:center;padding:64px 40px}
+#careers .done-screen .ok{width:72px;height:72px;margin:0 auto 20px;border-radius:50%;background:var(--navy);color:var(--gold-lt);display:grid;place-items:center}
+#careers .done-screen h3{font-size:26px;color:var(--navy);margin-bottom:8px}
+#careers .done-screen p{color:var(--slate);max-width:440px;margin:0 auto}
+#careers .app.sent .done-screen{display:block}
+#careers .app.sent form,#careers .app.sent .app-head{display:none}
+#careers .help{text-align:center;color:var(--slate);font-size:14.5px;margin-top:28px}
+#careers .help a{color:var(--navy);font-weight:600;text-decoration:none;border-bottom:1.5px solid var(--gold)}
+@media (max-width:960px){
+  #careers .ca-hero .wrap{grid-template-columns:1fr;gap:36px;padding-top:150px}
+}
+@media (max-width:640px){
+  #careers .ca-hero .wrap{padding-bottom:110px}
+  #careers .perks{display:none}
+  #careers .app{margin-top:-80px;border-radius:4px}
+  #careers .app-head,#careers .step{padding-left:20px;padding-right:20px}
+  #careers .app-foot{padding:18px 20px 24px}
+  #careers .app-foot .count{display:none}
+  #careers .app-foot .btns{width:100%}
+  #careers .app-foot .btns .btn{white-space:nowrap}
+  #careers .app-foot .btns #next{flex:1}
+  #careers .tiles .tile:last-child{grid-column:1/-1}
+  #careers .tiles{grid-template-columns:1fr 1fr}
+  #careers .grid2{grid-template-columns:1fr}
+  #careers .progress small{display:none}
+}
+</style>
 </head>
 <body>
 
-<header id="siteHeader" class="scrolled">
+<header id="siteHeader">
   <div class="nav-inner">
     <a href="index.html" class="logo"><img src="assets/logo-spb-icon.png" alt="" class="logo-icon">SARATOGA <span>PREMIER BUILDERS</span></a>
     <nav class="main-nav" id="mainNav">
@@ -24,6 +156,7 @@
       <a href="about.html">About</a>
       <a href="projects.html">Projects</a>
       <a href="faq.html">FAQ</a>
+      <a href="employment.html" aria-current="page">Careers</a>
     </nav>
     <div class="nav-cta">
       <a href="start-your-project.html" class="btn btn-primary">Start Your Project</a>
@@ -32,18 +165,216 @@
   </div>
 </header>
 
-<main>
-  <section class="page-hero" style="padding-bottom:40px;">
+<main id="careers">
+
+  <!-- HERO -->
+  <section class="ca-hero">
     <div class="wrap">
-      <div class="crumb"><a href="index.html">Home</a> / Employment</div>
-      <h1>Employment</h1>
+      <div>
+        <div class="ca-tag"><i></i>Now accepting applications</div>
+        <h1>Build homes.<br>Build <span>your career.</span></h1>
+        <p>Join the crew behind custom barndominiums, SIP homes, masonry and renovations across Saratoga County and the Capital Region.</p>
+        <div class="ca-actions">
+          <a href="#apply" class="ca-btn ca-gold">Start Application
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+          <small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Takes about 5 minutes</small>
+        </div>
+      </div>
+      <ul class="perks">
+        <li><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-6 7 6v11M9 21v-6h6v6"/></svg></div><div><b>Real projects</b><span>Custom homes, additions and commercial builds</span></div></li>
+        <li><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></div><div><b>Learn &amp; grow</b><span>Pick up SIP, masonry and concrete skills</span></div></li>
+        <li><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9" r="2.6"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.3c3 .1 6 1.9 6 5.7"/></svg></div><div><b>One team</b><span>Planning through move-in, all in-house</span></div></li>
+      </ul>
     </div>
   </section>
-  <section>
-    <div class="wrap" style="max-width:800px;">
-      <p class="lede">This page is a placeholder. Add your employment content here before publishing.</p>
+
+  <!-- APPLICATION -->
+  <section class="apply" id="apply">
+    <div class="wrap">
+      <div class="app" id="app">
+        <div class="app-head">
+          <h2>Employment Application</h2>
+          <p>Five quick steps. Your answers go straight to our hiring team.</p>
+          <ol class="progress" id="progress">
+            <li class="active"><div class="bar"></div><small>Position</small></li>
+            <li><div class="bar"></div><small>About you</small></li>
+            <li><div class="bar"></div><small>Experience</small></li>
+            <li><div class="bar"></div><small>Availability</small></li>
+            <li><div class="bar"></div><small>Résumé</small></li>
+          </ol>
+        </div>
+
+        <!-- FORM DELIVERY: FormSubmit emails answers + résumé to the inbox below.
+             First submission triggers a one-time activation email. Click "Activate". -->
+        <form id="form" action="https://formsubmit.co/sales@saratogapremierbuilders.com" method="POST" enctype="multipart/form-data" novalidate>
+          <input type="hidden" name="_subject" value="New Employment Application – SPB Website">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_next" value="">
+          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
+
+          <!-- STEP 1 -->
+          <div class="step active" data-step="1">
+            <h3>What role are you interested in?</h3>
+            <p class="sub">Pick the one that fits you best.</p>
+            <div class="tiles grp" data-req="Position">
+              <label class="tile"><input type="radio" name="Position" value="General Laborer"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a8 8 0 0116 0M2 14h20v2H2zM12 6V4M9 14V9.5M15 14V9.5"/></svg><span>General Laborer</span></div></label>
+              <label class="tile"><input type="radio" name="Position" value="Carpenter / Framer"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l6 6-3 3-6-6zM11 7L3 15l6 6 8-8"/><path d="M6 18l2-2"/></svg><span>Carpenter / Framer</span></div></label>
+              <label class="tile"><input type="radio" name="Position" value="Mason / Concrete"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="8" height="4"/><rect x="13" y="5" width="8" height="4"/><rect x="3" y="11" width="4" height="4"/><rect x="9" y="11" width="8" height="4"/><rect x="19" y="11" width="2" height="4"/><rect x="3" y="17" width="8" height="4"/><rect x="13" y="17" width="8" height="4"/></svg><span>Mason / Concrete</span></div></label>
+              <label class="tile"><input type="radio" name="Position" value="Roofer"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12L12 4l10 8M5 10v10h14V10"/><path d="M7 14l5-4 5 4"/></svg><span>Roofer</span></div></label>
+              <label class="tile"><input type="radio" name="Position" value="HVAC Technician"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M12 10c0-4 1-7 4-7 2 0 2 3 0 4M14 12c4 0 7 1 7 4 0 2-3 2-4 0M12 14c0 4-1 7-4 7-2 0-2-3 0-4M10 12c-4 0-7-1-7-4 0-2 3-2 4 0"/></svg><span>HVAC Technician</span></div></label>
+              <label class="tile"><input type="radio" name="Position" value="Equipment Operator"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="13" width="12" height="5" rx="1"/><circle cx="5" cy="19.5" r="1.5"/><circle cx="11" cy="19.5" r="1.5"/><path d="M5 13V9h5l2 4M14 15l4-8 4 3-2 3"/></svg><span>Equipment Operator</span></div></label>
+              <label class="tile"><input type="radio" name="Position" value="Drywall / Painter"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="15" height="6" rx="1.5"/><path d="M18 6h3v5H11v3M10 14h2v7h-2z"/></svg><span>Drywall / Painter</span></div></label>
+              <label class="tile"><input type="radio" name="Position" value="Site Supervisor / Project Lead"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11l2 2 4-4M9 17h6"/></svg><span>Site Supervisor</span></div></label>
+              <label class="tile"><input type="radio" name="Position" value="Office & Admin"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg><span>Office &amp; Admin</span></div></label>
+            </div>
+            <div class="field" style="margin-top:14px">
+              <label class="l" for="otherpos">Something else? <em>(optional)</em></label>
+              <input type="text" id="otherpos" name="Other Position" placeholder="Tell us the role or trade">
+            </div>
+          </div>
+
+          <!-- STEP 2 -->
+          <div class="step" data-step="2">
+            <h3>Tell us about yourself</h3>
+            <p class="sub">So we know how to reach you.</p>
+            <div class="grid2">
+              <div class="field"><label class="l" for="fn">First name</label><input type="text" id="fn" name="First Name" required autocomplete="given-name"></div>
+              <div class="field"><label class="l" for="ln">Last name</label><input type="text" id="ln" name="Last Name" required autocomplete="family-name"></div>
+              <div class="field"><label class="l" for="em">Email</label><input type="email" id="em" name="email" required autocomplete="email" placeholder="you@email.com"></div>
+              <div class="field"><label class="l" for="ph">Phone</label><input type="tel" id="ph" name="Phone" required autocomplete="tel" placeholder="(518) 000-0000"></div>
+              <div class="field full"><label class="l" for="street">Street address</label><input type="text" id="street" name="Street Address" required autocomplete="address-line1" placeholder="123 Main St"></div>
+              <div class="field"><label class="l" for="town">City / town</label>
+                <select id="town" name="City / Town" required><option value="">Select your town</option><option>Ballston Spa</option><option>Cambridge</option><option>Clifton Park</option><option>Cohoes</option><option>Corinth</option><option>Fort Edward</option><option>Galway</option><option>Gansevoort</option><option>Glens Falls</option><option>Glenville</option><option>Greenfield Center</option><option>Greenwich</option><option>Halfmoon</option><option>Hudson Falls</option><option>Lake Luzerne</option><option>Latham</option><option>Malta</option><option>Mechanicville</option><option>Queensbury</option><option>Round Lake</option><option>Saratoga Springs</option><option>Schenectady</option><option>Schuylerville</option><option>Scotia</option><option>Stillwater</option><option>Troy</option><option>Waterford</option><option>Wilton</option><option value="Other">Other (not listed)</option></select></div>
+              <div class="field"><label class="l" for="state">State</label>
+                <select id="state" name="State" required><option>Alabama</option><option>Alaska</option><option>Arizona</option><option>Arkansas</option><option>California</option><option>Colorado</option><option>Connecticut</option><option>Delaware</option><option>Florida</option><option>Georgia</option><option>Hawaii</option><option>Idaho</option><option>Illinois</option><option>Indiana</option><option>Iowa</option><option>Kansas</option><option>Kentucky</option><option>Louisiana</option><option>Maine</option><option>Maryland</option><option>Massachusetts</option><option>Michigan</option><option>Minnesota</option><option>Mississippi</option><option>Missouri</option><option>Montana</option><option>Nebraska</option><option>Nevada</option><option>New Hampshire</option><option>New Jersey</option><option>New Mexico</option><option selected>New York</option><option>North Carolina</option><option>North Dakota</option><option>Ohio</option><option>Oklahoma</option><option>Oregon</option><option>Pennsylvania</option><option>Rhode Island</option><option>South Carolina</option><option>South Dakota</option><option>Tennessee</option><option>Texas</option><option>Utah</option><option>Vermont</option><option>Virginia</option><option>Washington</option><option>West Virginia</option><option>Wisconsin</option><option>Wyoming</option></select></div>
+              <div class="field" id="othertown-wrap" hidden><label class="l" for="othertown">Your city / town</label><input type="text" id="othertown" name="Other City / Town" autocomplete="address-level2"></div>
+              <div class="field"><label class="l" for="zip">ZIP code</label><input type="text" id="zip" name="ZIP" required inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="12866"></div>
+              <p class="hint full" style="grid-column:1/-1;margin:-4px 0 14px">We're hiring for job sites in the Saratoga, NY area.</p>
+            </div>
+          </div>
+
+          <!-- STEP 3 -->
+          <div class="step" data-step="3">
+            <h3>Your experience</h3>
+            <p class="sub">No experience? No problem. We value people who are willing to learn.</p>
+            <div class="grp" data-req="Years of Experience">
+              <label class="l">Years in the trade</label>
+              <div class="pills seg">
+                <label class="pill"><input type="radio" name="Years of Experience" value="New / willing to learn"><span>New</span></label>
+                <label class="pill"><input type="radio" name="Years of Experience" value="Under 1 year"><span>&lt; 1 yr</span></label>
+                <label class="pill"><input type="radio" name="Years of Experience" value="1–3 years"><span>1–3 yrs</span></label>
+                <label class="pill"><input type="radio" name="Years of Experience" value="3–5 years"><span>3–5 yrs</span></label>
+                <label class="pill"><input type="radio" name="Years of Experience" value="5–10 years"><span>5–10 yrs</span></label>
+                <label class="pill"><input type="radio" name="Years of Experience" value="10+ years"><span>10+ yrs</span></label>
+              </div>
+            </div>
+            <div class="grp">
+              <label class="l">Skills <em>(tap all that apply)</em></label>
+              <div class="sk-group"><small>Carpentry &amp; interiors</small><div class="pills"><label class="pill"><input type="checkbox" name="Skills[]" value="Framing"><span>Framing</span></label><label class="pill"><input type="checkbox" name="Skills[]" value="Finish carpentry"><span>Finish carpentry</span></label><label class="pill"><input type="checkbox" name="Skills[]" value="Cabinet installation"><span>Cabinet installation</span></label><label class="pill"><input type="checkbox" name="Skills[]" value="Hardwood flooring"><span>Hardwood flooring</span></label><label class="pill"><input type="checkbox" name="Skills[]" value="Tile work"><span>Tile work</span></label><label class="pill"><input type="checkbox" name="Skills[]" value="Drywall / paint"><span>Drywall / paint</span></label><label class="pill"><input type="checkbox" name="Skills[]" value="SIP construction"><span>SIP construction</span></label></div></div>
+              <div class="sk-group"><small>Concrete &amp; masonry</small><div class="pills"><label class="pill"><input type="checkbox" name="Skills[]" value="Concrete forms"><span>Concrete forms</span></label><label class="pill"><input type="checkbox" name="Skills[]" value="Concrete finishing"><span>Concrete finishing</span></label><label class="pill"><input type="checkbox" name="Skills[]" value="Brick work"><span>Brick work</span></label><label class="pill"><input type="checkbox" name="Skills[]" value="Veneer stone"><span>Veneer stone</span></label></div></div>
+              <div class="sk-group"><small>Roofing &amp; exterior</small><div class="pills"><label class="pill"><input type="checkbox" name="Skills[]" value="Shingle roofing"><span>Shingle roofing</span></label><label class="pill"><input type="checkbox" name="Skills[]" value="Metal roofing"><span>Metal roofing</span></label><label class="pill"><input type="checkbox" name="Skills[]" value="Flat roofing"><span>Flat roofing</span></label><label class="pill"><input type="checkbox" name="Skills[]" value="Siding installation"><span>Siding installation</span></label><label class="pill"><input type="checkbox" name="Skills[]" value="Gutter installation"><span>Gutter installation</span></label><label class="pill"><input type="checkbox" name="Skills[]" value="Metal buildings"><span>Metal buildings</span></label></div></div>
+              <div class="sk-group"><small>Mechanical &amp; other</small><div class="pills"><label class="pill"><input type="checkbox" name="Skills[]" value="Rough-in plumbing"><span>Rough-in plumbing</span></label><label class="pill"><input type="checkbox" name="Skills[]" value="HVAC"><span>HVAC</span></label><label class="pill"><input type="checkbox" name="Skills[]" value="Heavy equipment"><span>Heavy equipment</span></label><label class="pill"><input type="checkbox" name="Skills[]" value="Reading blueprints"><span>Reading blueprints</span></label><label class="pill"><input type="checkbox" name="Skills[]" value="Office / admin"><span>Office / admin</span></label></div></div>
+            </div>
+            <div class="grp">
+              <label class="l">Licenses &amp; extras <em>(tap all that apply)</em></label>
+              <div class="pills">
+                <label class="pill"><input type="checkbox" name="Certifications[]" value="OSHA 10"><span>OSHA 10</span></label>
+                <label class="pill"><input type="checkbox" name="Certifications[]" value="OSHA 30"><span>OSHA 30</span></label>
+                <label class="pill"><input type="checkbox" name="Certifications[]" value="Driver's license"><span>Driver's license</span></label>
+                <label class="pill"><input type="checkbox" name="Certifications[]" value="CDL"><span>CDL</span></label>
+                <label class="pill"><input type="checkbox" name="Certifications[]" value="Own tools"><span>Own tools</span></label>
+                <label class="pill"><input type="checkbox" name="Certifications[]" value="Reliable transportation"><span>Reliable ride</span></label>
+              </div>
+            </div>
+            <div class="grid2">
+              <div class="field full"><label class="l" for="emp">Most recent employer <em>(optional)</em></label><input type="text" id="emp" name="Most Recent Employer"></div>
+              <div class="field full"><label class="l" for="exp">Anything else we should know? <em>(optional)</em></label><textarea id="exp" name="Experience Notes" placeholder="Projects you've worked on, what you're proud of…"></textarea></div>
+            </div>
+          </div>
+
+          <!-- STEP 4 -->
+          <div class="step" data-step="4">
+            <h3>When can you work?</h3>
+            <p class="sub">Help us match you with the right schedule.</p>
+            <div class="grp" data-req="Employment Type">
+              <label class="l">I'm looking for</label>
+              <div class="pills seg">
+                <label class="pill"><input type="radio" name="Employment Type" value="Full-time"><span>Full-time</span></label>
+                <label class="pill"><input type="radio" name="Employment Type" value="Part-time"><span>Part-time</span></label>
+                <label class="pill"><input type="radio" name="Employment Type" value="Seasonal"><span>Seasonal</span></label>
+                <label class="pill"><input type="radio" name="Employment Type" value="Open to any"><span>Open to any</span></label>
+              </div>
+            </div>
+            <div class="grid2">
+              <div class="field"><label class="l" for="start">Earliest start date</label><input type="date" id="start" name="Earliest Start Date" required></div>
+              <div class="field"><label class="l" for="hrs">Days / hours <em>(optional)</em></label><input type="text" id="hrs" name="Days / Hours" placeholder="e.g. Mon–Fri, 7–4"></div>
+            </div>
+            <div class="grid2">
+              <div class="grp" data-req="Authorized to Work in US">
+                <label class="l">Authorized to work in the US?</label>
+                <div class="pills seg">
+                  <label class="pill"><input type="radio" name="Authorized to Work in US" value="Yes"><span>Yes</span></label>
+                  <label class="pill"><input type="radio" name="Authorized to Work in US" value="No"><span>No</span></label>
+                </div>
+              </div>
+              <div class="grp" data-req="Can Travel to Job Sites">
+                <label class="l">Can you travel to local job sites?</label>
+                <div class="pills seg">
+                  <label class="pill"><input type="radio" name="Can Travel to Job Sites" value="Yes"><span>Yes</span></label>
+                  <label class="pill"><input type="radio" name="Can Travel to Job Sites" value="No"><span>No</span></label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 5 -->
+          <div class="step" data-step="5">
+            <h3>Upload your résumé</h3>
+            <p class="sub">Last step! PDF or Word file, up to 5 MB.</p>
+            <div class="drop" id="drop">
+              <input type="file" id="resume" name="attachment" accept=".pdf,.doc,.docx">
+              <div class="empty">
+                <div class="up"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg></div>
+                <b>Tap to upload</b> or drag your file here
+                <small>PDF, DOC or DOCX · Max 5 MB</small>
+              </div>
+              <div class="file"><div class="doc" id="ext">PDF</div><div><b id="fname"></b><small>Tap to change file</small></div></div>
+            </div>
+            <div class="msg" id="fileMsg"></div>
+            <div class="field" style="margin-top:20px">
+              <label class="l" for="ref">How did you hear about us? <em>(optional)</em></label>
+              <select id="ref" name="Referral Source">
+                <option value="">Select one</option>
+                <option>Indeed</option><option>Facebook</option><option>Instagram</option><option>Google</option>
+                <option>Referred by an employee</option><option>Word of mouth</option><option>Other</option>
+              </select>
+            </div>
+            <label class="check"><input type="checkbox" id="consent" name="Consent" value="Yes">I confirm my information is accurate and agree to be contacted by Saratoga Premier Builders about job opportunities. SPB is an equal opportunity employer.</label>
+            <div class="msg" id="consentMsg"></div>
+          </div>
+
+          <div class="app-foot">
+            <span class="count" id="count">Step 1 of 5</span>
+            <div class="btns">
+              <button type="button" class="ca-btn ca-ghost" id="back" hidden>Back</button>
+              <button type="button" class="ca-btn ca-navy" id="next">Continue
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            </div>
+          </div>
+        </form>
+
+        <div class="done-screen">
+          <div class="ok"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg></div>
+          <h3>Application received!</h3>
+          <p>Thanks for your interest in Saratoga Premier Builders. Our team will review your application and reach out if there's a good fit.</p>
+        </div>
+      </div>
+
+      <p class="help">Questions about working with us? Call <a href="tel:+15186333308">518-633-3308</a> or email <a href="mailto:sales@saratogapremierbuilders.com">sales@saratogapremierbuilders.com</a></p>
     </div>
   </section>
+
 </main>
 
 <footer>
@@ -108,5 +439,89 @@
 </footer>
 
 <script src="assets/site.js"></script>
+<script>
+
+(function(){
+
+
+  // wizard
+  const form = document.getElementById('form'), app = document.getElementById('app');
+  const steps = [...form.querySelectorAll('.step')], prog = [...document.querySelectorAll('#progress li')];
+  const next = document.getElementById('next'), back = document.getElementById('back'), count = document.getElementById('count');
+  const nextHTML = next.innerHTML;
+  let cur = 0;
+
+  function show(i){
+    steps.forEach((s,k) => s.classList.toggle('active', k === i));
+    prog.forEach((p,k) => { p.classList.toggle('active', k === i); p.classList.toggle('done', k < i); });
+    back.hidden = i === 0;
+    next.innerHTML = i === steps.length - 1 ? 'Submit Application' : nextHTML;
+    count.textContent = 'Step ' + (i + 1) + ' of ' + steps.length;
+    cur = i;
+    const top = app.getBoundingClientRect().top + scrollY - 110;
+    if (scrollY > top) scrollTo({top, behavior:'smooth'});
+  }
+
+  function valid(i){
+    const s = steps[i]; let ok = true, first = null;
+    s.querySelectorAll('input[required],select[required]').forEach(el => {
+      const bad = !el.value.trim() || (el.type === 'email' && !/^\S+@\S+\.\S+$/.test(el.value)) || (el.id === 'zip' && !/^\d{5}$/.test(el.value.trim()));
+      el.classList.toggle('invalid', bad);
+      if (bad) { ok = false; first = first || el; }
+    });
+    s.querySelectorAll('.grp[data-req]').forEach(g => {
+      const bad = !g.querySelector('input:checked') && !(g.dataset.req === 'Position' && document.getElementById('otherpos').value.trim());
+      g.classList.toggle('err', bad);
+      if (bad) { ok = false; first = first || g.querySelector('input'); }
+    });
+    if (i === steps.length - 1) {
+      if (!fileInput.files[0]) { fileMsg.textContent = 'Please attach your résumé.'; ok = false; }
+      const c = document.getElementById('consent');
+      document.getElementById('consentMsg').textContent = c.checked ? '' : 'Please check the box to continue.';
+      if (!c.checked) ok = false;
+    }
+    if (first && first.focus) first.focus({preventScroll:true});
+    return ok;
+  }
+
+  // 'Other' town
+  const town = document.getElementById('town'), otw = document.getElementById('othertown-wrap'), ot = document.getElementById('othertown');
+  town.addEventListener('change', () => { const o = town.value === 'Other'; otw.hidden = !o; ot.required = o; if (o) ot.focus(); });
+
+  // clear errors as people fix things
+  form.addEventListener('input', e => { e.target.classList.remove('invalid'); const g = e.target.closest('.grp'); if (g) g.classList.remove('err'); });
+  form.addEventListener('change', e => { const g = e.target.closest('.grp'); if (g) g.classList.remove('err'); if (e.target.id === 'consent') document.getElementById('consentMsg').textContent = ''; });
+
+  // auto-advance after picking a role tile
+  form.querySelectorAll('input[name="Position"]').forEach(r => r.addEventListener('change', () => setTimeout(() => { if (cur === 0) show(1); }, 280)));
+
+  next.addEventListener('click', () => {
+    if (!valid(cur)) return;
+    if (cur < steps.length - 1) show(cur + 1);
+    else { next.disabled = true; next.textContent = 'Sending…'; form.submit(); }
+  });
+  back.addEventListener('click', () => show(Math.max(0, cur - 1)));
+  form.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA') { e.preventDefault(); next.click(); } });
+
+  // résumé upload
+  const fileInput = document.getElementById('resume'), drop = document.getElementById('drop'), fileMsg = document.getElementById('fileMsg');
+  fileInput.addEventListener('change', () => {
+    const f = fileInput.files[0]; fileMsg.textContent = ''; drop.classList.remove('has');
+    if (!f) return;
+    if (!/\.(pdf|docx?)$/i.test(f.name)) { fileMsg.textContent = 'Please upload a PDF, DOC or DOCX file.'; fileInput.value = ''; return; }
+    if (f.size > 5 * 1024 * 1024) { fileMsg.textContent = 'That file is over 5 MB. Please choose a smaller one.'; fileInput.value = ''; return; }
+    document.getElementById('fname').textContent = f.name;
+    document.getElementById('ext').textContent = f.name.split('.').pop().toUpperCase();
+    drop.classList.add('has');
+  });
+  ['dragenter','dragover'].forEach(ev => drop.addEventListener(ev, () => drop.classList.add('over')));
+  ['dragleave','drop'].forEach(ev => drop.addEventListener(ev, () => drop.classList.remove('over')));
+
+  // thank-you screen after FormSubmit redirect
+  if (location.protocol.startsWith('http')) form.querySelector('[name="_next"]').value = location.href.split(/[?#]/)[0] + '?applied=1#apply';
+  if (new URLSearchParams(location.search).has('applied')) app.classList.add('sent');
+})();
+
+</script>
 </body>
 </html>
