@@ -447,6 +447,12 @@ main > section.section[style*="padding-top:0"]{padding-top:clamp(56px,8vw,96px)!
 /* room for the Learn link: tighter nav on mid-size screens */
 @media (max-width:1480px){.nav{gap:18px;font-size:.9rem;margin-left:28px}.top .nav{justify-content:flex-end;flex:1}}
 
+/* ---------- Brighter buttons across the site ---------- */
+:root{--bg:#faf8f4}
+.btn-heat{background:#ffb81c;color:#032b4a;font-weight:600;box-shadow:0 10px 24px -12px rgba(255,160,0,.85)}
+.btn-heat:hover{background:#ffc94a;color:#032b4a;box-shadow:0 14px 30px -12px rgba(255,160,0,.95)}
+.btn-heat:focus-visible{outline:3px solid #032b4a;outline-offset:2px}
+
 /* ===== Learn page ===== */
 .lx-head h1 em{font-style:normal;color:#8b6f47}
 .lx-wrap{padding-top:20px}
