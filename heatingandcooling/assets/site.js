@@ -253,8 +253,11 @@
   // Home: follow the scroll story (steps 0-5 winter, step 6 summer)
   var scene = document.getElementById('scene');
   if (scene) {
-    var syncS = function(){ window.SPWeather(scene.getAttribute('data-s') === '6' ? 'sun' : 'snow'); };
-    new MutationObserver(syncS).observe(scene, {attributes: true, attributeFilter: ['data-s']}); syncS();
+    var story = scene.closest('.hs-story') || scene.closest('section') || scene, storyIn = true;
+    var syncS = function(){ window.SPWeather(!storyIn ? 'off' : scene.getAttribute('data-s') === '6' ? 'sun' : 'snow'); };
+    new MutationObserver(syncS).observe(scene, {attributes: true, attributeFilter: ['data-s']});
+    if ('IntersectionObserver' in window) new IntersectionObserver(function(en){ storyIn = en[0].isIntersecting; syncS(); }, {rootMargin: '-70% 0px 0px 0px'}).observe(story);
+    syncS();
   }
   // Geothermal page: follow the winter/summer drawing while it is on screen
   var earth = document.getElementById('earth');
