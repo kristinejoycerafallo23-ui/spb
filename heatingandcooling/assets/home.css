@@ -197,3 +197,8 @@
 .cloud{animation:drift 18s ease-in-out infinite alternate}.cloud.c2{animation-duration:24s;animation-delay:-6s}
 @keyframes drift{from{transform:translateX(-14px)}to{transform:translateX(18px)}}
 @keyframes spin{to{transform:rotate(360deg)}}
+/* hero: drawing sits lower and a bit smaller so the headline leads */
+@media(min-width:901px){
+ .hs-sheet{transition:transform .9s cubic-bezier(.2,.7,.2,1),box-shadow 1.2s ease}
+ .hs-sheet:has([data-s="0"]){transform:translateY(70px) scale(.9);transform-origin:50% 100%}
+}
