@@ -199,6 +199,6 @@
 @keyframes spin{to{transform:rotate(360deg)}}
 /* hero: drawing sits lower and a bit smaller so the headline leads */
 @media(min-width:901px){
- .hs-sheet{transition:transform .9s cubic-bezier(.2,.7,.2,1),box-shadow 1.2s ease}
- .hs-sheet:has([data-s="0"]){transform:translateY(70px) scale(.9);transform-origin:50% 100%}
+ .hs-sheet{transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .7s ease,box-shadow 1.2s ease}
+ .hs-sheet:has([data-s="0"]){opacity:0;transform:translateY(90px) scale(.94);pointer-events:none}
 }
