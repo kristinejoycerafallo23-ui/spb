@@ -256,3 +256,13 @@
   .nh-acts .btn{width:100%;max-width:340px}
   .nh-house{margin-top:18px}
 }
+/* ===== Story steps: bright gold accents (match buttons) ===== */
+.hs-step .hs-k{display:inline-block;align-self:flex-start;background:#ffb81c;color:#032b4a;font-weight:600;padding:6px 11px;border-radius:999px;box-shadow:0 8px 18px -10px rgba(255,160,0,.8)}
+.hs-step:not(.on) .hs-k{background:#f1e6c8;box-shadow:none}
+.hs-step h2 em{font-style:normal;color:#032b4a;background:linear-gradient(transparent 58%,#ffcf4d 58%,#ffcf4d 92%,transparent 92%);padding:0 .08em;transition:background-size .8s cubic-bezier(.2,.7,.2,1) .2s;background-size:0 100%;background-repeat:no-repeat}
+.hs-step.on h2 em{background-size:100% 100%}
+.hs-step .hs-tag span{background:#ffb81c;border-color:#032b4a;color:#032b4a;font-weight:600;border-radius:4px}
+.hs-step .hs-tag span+span{background:#032b4a;color:#ffcf4d}
+.hs-step.hs-cold .hs-go{stroke:#2f8fe8}.hs-step.hs-heat .hs-go{stroke:#ffb81c}
+.hs-rail i{background:linear-gradient(#ffb81c,#e89a00)}
+.hs-step.on::before{background:#ffb81c;border-color:#032b4a;box-shadow:0 0 0 6px rgba(255,184,28,.3)}
