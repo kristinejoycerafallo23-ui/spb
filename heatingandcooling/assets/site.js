@@ -286,7 +286,7 @@
   var scene = document.getElementById('scene');
   if (scene) {
     var story = scene.closest('.hs-story') || scene.closest('section') || scene, storyIn = true;
-    var syncS = function(){ window.SPWeather(!storyIn ? 'off' : scene.getAttribute('data-s') === '6' ? 'sun' : 'snow'); };
+    var syncS = function(){ var st = scene.getAttribute('data-s'); window.SPWeather(!storyIn || st === '0' ? 'off' : st === '6' ? 'sun' : 'snow'); };
     new MutationObserver(syncS).observe(scene, {attributes: true, attributeFilter: ['data-s']});
     if ('IntersectionObserver' in window) new IntersectionObserver(function(en){ storyIn = en[0].isIntersecting; syncS(); }, {rootMargin: '-70% 0px 0px 0px'}).observe(story);
     syncS();
