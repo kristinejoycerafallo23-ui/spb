@@ -177,7 +177,7 @@ if (leadForm) {
       cta.href = '/barndominiums';
       cta.textContent = 'Explore Barndominiums';
     } else if (interests.includes('HVAC') && interests.length === 1) {
-      cta.href = '/heatingandcooling/';
+      cta.href = 'https://saratogapremierheatingandcooling.com/';
       cta.textContent = 'Explore HVAC Services';
     } else {
       cta.href = '/services';
