@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Sitemap: https://saratogapremierbuilders.com/sitemap.xml
+Sitemap: https://saratogapremierbuilders.com/heatingandcooling/sitemap.xml

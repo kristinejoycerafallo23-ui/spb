@@ -174,13 +174,13 @@ if (leadForm) {
     if (!cta) return;
 
     if (interests.includes('Custom Barndominium')) {
-      cta.href = 'barndominiums.html';
+      cta.href = '/barndominiums';
       cta.textContent = 'Explore Barndominiums';
     } else if (interests.includes('HVAC') && interests.length === 1) {
-      cta.href = 'hvac.html';
+      cta.href = '/heatingandcooling/';
       cta.textContent = 'Explore HVAC Services';
     } else {
-      cta.href = 'services.html';
+      cta.href = '/services';
       cta.textContent = 'Explore Our Services';
     }
   }
