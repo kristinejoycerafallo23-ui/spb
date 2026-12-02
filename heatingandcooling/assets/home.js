@@ -17,3 +17,33 @@
   var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}})},{threshold:.2});
   ['.hs-spec','.hs-more'].forEach(function(q){var el=document.querySelector(q);if(el)ro.observe(el)});
 })();
+/* Hero house flies into the drawing as you scroll (desktop) */
+(function(){
+  var hero=document.querySelector('.nh-house'),sc=document.getElementById('scene'),sheet=document.querySelector('.hs-sheet'),story=document.querySelector('.hs-story');
+  if(!hero||!sc||!sheet||!story)return;
+  var target=sc.querySelector('image.hph'),mq=matchMedia('(min-width:901px)'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fly=document.createElement('img');fly.src=hero.getAttribute('src');fly.alt='';fly.setAttribute('aria-hidden','true');fly.className='nh-fly';document.body.appendChild(fly);
+  var tick=0;
+  function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+  function off(){fly.style.display='none';hero.style.visibility='';sc.classList.remove('nohouse');sheet.style.opacity='';sheet.style.transform='';sheet.style.transition=''}
+  function frame(){
+    tick=0;
+    if(!mq.matches||rm){off();return}
+    sheet.style.transition='box-shadow 1.2s ease';
+    var y=scrollY,end=Math.max(1,story.getBoundingClientRect().top+y-68),p=Math.max(0,Math.min(1,y/end));
+    sheet.style.opacity=Math.min(1,p*1.5).toFixed(3);
+    sheet.style.transform='translateY('+((1-ease(p))*60).toFixed(1)+'px)';
+    if(p<=0){fly.style.display='none';hero.style.visibility='';sc.classList.add('nohouse');return}
+    if(p>=1){fly.style.display='none';hero.style.visibility='hidden';sc.classList.remove('nohouse');return}
+    var A=hero.getBoundingClientRect(),B=target.getBoundingClientRect(),e=ease(p);
+    fly.style.display='block';hero.style.visibility='hidden';sc.classList.add('nohouse');
+    fly.style.left=(A.left+(B.left-A.left)*e).toFixed(1)+'px';
+    fly.style.top=(A.top+(B.top-A.top)*e).toFixed(1)+'px';
+    fly.style.width=(A.width+(B.width-A.width)*e).toFixed(1)+'px';
+    fly.style.setProperty('--g',(1-e).toFixed(3));
+  }
+  function q(){if(!tick)tick=requestAnimationFrame(frame)}
+  addEventListener('scroll',q,{passive:true});addEventListener('resize',q);
+  if(hero.complete)frame();else hero.addEventListener('load',frame);
+  setTimeout(frame,1200);
+})();

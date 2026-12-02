@@ -200,7 +200,7 @@
 /* hero: drawing sits lower and a bit smaller so the headline leads */
 @media(min-width:901px){
  .hs-sheet{transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .7s ease,box-shadow 1.2s ease}
- .hs-sheet:has([data-s="0"]){opacity:0;transform:translateY(90px) scale(.94);pointer-events:none}
+
 }
 /* hero: headline-only first screen, spread across the full width */
 @media(min-width:901px){
@@ -302,3 +302,7 @@
 @keyframes roChain{to{background-position:20px 0}}
 @media(max-width:900px){.ro{display:none}.hs-step{min-height:58vh}}
 @media(prefers-reduced-motion:reduce){.ro-flow,.ro-chain i{animation:none}}
+
+/* flying house */
+.nh-fly{position:fixed;z-index:40;height:auto;pointer-events:none;display:none;filter:drop-shadow(0 0 calc(44px * var(--g,1)) rgba(255,190,90,calc(.35 * var(--g,1)))) drop-shadow(0 10px 14px rgba(3,43,74,.25))}
+#scene.nohouse .hph{visibility:hidden}
