@@ -167,7 +167,7 @@
   btn.addEventListener('click', function(){ set(nav.hidden); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !nav.hidden) { set(false); btn.focus(); } });
   document.addEventListener('click', function(e){ if (!nav.hidden && !nav.contains(e.target) && !btn.contains(e.target)) set(false); });
-  window.addEventListener('resize', function(){ if (innerWidth > 1100 && !nav.hidden) set(false); });
+  window.addEventListener('resize', function(){ if (innerWidth > 1240 && !nav.hidden) set(false); });
 })();
 
 /* Weather across the whole page: window.SPWeather('snow' | 'sun' | 'off') */
@@ -306,4 +306,26 @@
   var sv = document.querySelector('.sv'); if (!sv) return;
   if (!('IntersectionObserver' in window)) { sv.classList.add('in'); return; }
   var o = new IntersectionObserver(function(e){ if (e[0].isIntersecting) { sv.classList.add('in'); o.disconnect(); } }, {threshold: .15}); o.observe(sv);
+})();
+
+/* Learn page: reveal rows and clog the filter as you scroll */
+(function(){
+  var rows = document.querySelectorAll('.lx-row,.lx-tips'); if (!rows.length) return;
+  if (!('IntersectionObserver' in window)) { for (var i = 0; i < rows.length; i++) rows[i].classList.add('in'); }
+  else {
+    var o = new IntersectionObserver(function(en){ en.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); o.unobserve(e.target); } }); }, {threshold: .2});
+    for (var j = 0; j < rows.length; j++) o.observe(rows[j]);
+  }
+  var f = document.querySelector('.lx-filter'); if (!f) return;
+  var tick = 0;
+  function upd(){
+    tick = 0;
+    var r = f.getBoundingClientRect(), h = innerHeight;
+    // 0 when the filter enters at the bottom, 1 by the time it reaches the upper third
+    var p = Math.max(0, Math.min(1, (h - r.top) / (h * .7)));
+    f.style.setProperty('--clog', p.toFixed(3));
+    f.parentNode.style.setProperty('--clog', p.toFixed(3));
+  }
+  addEventListener('scroll', function(){ if (!tick) tick = requestAnimationFrame(upd); }, {passive: true});
+  upd();
 })();
