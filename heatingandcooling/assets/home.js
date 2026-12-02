@@ -14,4 +14,6 @@
   steps.forEach(function(s){io.observe(s)});set(0);
   var done=false,so=new IntersectionObserver(function(e){if(!e[0].isIntersecting||done)return;done=true;document.querySelectorAll('[data-to]').forEach(function(el){var to=+el.dataset.to,t0;function st(t){t0=t0||t;var k=Math.min((t-t0)/1200,1);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(st)}rm?el.textContent=to:requestAnimationFrame(st)})},{threshold:.4});
   so.observe(document.querySelector('.hs-spec'));
+  var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}})},{threshold:.2});
+  ['.hs-spec','.hs-more'].forEach(function(q){var el=document.querySelector(q);if(el)ro.observe(el)});
 })();
