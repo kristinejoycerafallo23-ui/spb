@@ -235,7 +235,7 @@
   function resize(){
     dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
     cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var n = Math.round(Math.min(170, Math.max(50, W * H / 7000)));
+    var n = Math.round(Math.min(60, Math.max(22, W * H / 22000)));
     while (flakes.length < n) flakes.push(make(true)); flakes.length = n;
     rectT = 0;
   }
@@ -243,7 +243,7 @@
     var z = Math.pow(Math.random(), 1.7), big = z > .82, k = Math.random(), set = sprites[k < .4 ? 0 : k < .62 ? 1 : k < .82 ? 2 : 3];
     return {x: Math.random() * W, y: any ? Math.random() * H : -20, z: z,
       sp: big ? set[3 + (Math.random() < .5 ? 0 : 1)] : set[z < .3 ? 0 : z < .6 ? 1 : 2],
-      v: 22 + z * 75, a: .45 + z * .55, ph: Math.random() * 6.28, f: .4 + Math.random() * .9, rot: Math.random() * 6.28, vr: (Math.random() - .5) * .8, vis: 1};
+      v: 22 + z * 75, a: .35 + z * .45, ph: Math.random() * 6.28, f: .4 + Math.random() * .9, rot: Math.random() * 6.28, vr: (Math.random() - .5) * .8, vis: 1};
   }
   addEventListener('scroll', function(){ rectT = 0; }, {passive: true});
   function loop(){
