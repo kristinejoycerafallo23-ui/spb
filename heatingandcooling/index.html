@@ -17,9 +17,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="assets/styles.css?v=9">
+<link rel="stylesheet" href="assets/styles.css?v=10">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HVACBusiness", "name": "Saratoga Premier Heating and Cooling", "telephone": "+1-518-633-3308", "email": "sales@saratogapremierbuilders.com", "logo": "https://saratogapremierbuilders.com/heatingandcooling/assets/app-icon-512.png", "url": "https://saratogapremierbuilders.com/heatingandcooling/", "address": {"@type": "PostalAddress", "streetAddress": "3031 State Route 40", "addressLocality": "Greenwich", "addressRegion": "NY", "postalCode": "12834", "addressCountry": "US"}, "areaServed": ["Saratoga County, NY", "New York Capital Region"], "parentOrganization": {"@type": "Organization", "name": "Saratoga Premier Builders", "url": "https://saratogapremierbuilders.com/"}, "makesOffer": {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Geothermal heat pump installation and service"}}}</script>
-<link rel="stylesheet" href="assets/home.css?v=9">
+<link rel="stylesheet" href="assets/home.css?v=10">
 </head>
 <body>
 <header class="top">
@@ -70,21 +70,17 @@
         <linearGradient id="soilT" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3c7ab0" stop-opacity=".18"/><stop offset=".5" stop-color="#e8b321" stop-opacity=".0"/><stop offset="1" stop-color="#e8b321" stop-opacity=".28"/></linearGradient>
         <radialGradient id="warm"><stop offset="0" stop-color="#e8b321" stop-opacity=".55"/><stop offset="1" stop-color="#e8b321" stop-opacity="0"/></radialGradient>
         <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="3" dy="5" stdDeviation="4" flood-color="#032b4a" flood-opacity=".18"/></filter>
+        <linearGradient id="skyS" x1="1" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#fde9b8" stop-opacity=".75"/><stop offset=".6" stop-color="#fbf3df" stop-opacity=".25"/><stop offset="1" stop-color="#faf8f3" stop-opacity="0"/></linearGradient>
         <linearGradient id="skyW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe8f0" stop-opacity=".7"/><stop offset="1" stop-color="#faf8f3" stop-opacity="0"/></linearGradient>
         <marker id="ag" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#c8901a"/></marker>
         <marker id="ab" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#3c7ab0"/></marker>
         <marker id="tk" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 4H8" stroke="#032b4a" stroke-width="1.2"/></marker>
       </defs>
       <rect width="640" height="600" fill="url(#grid)"/><rect width="640" height="600" fill="url(#grid5)"/><rect class="winter" width="640" height="262" fill="url(#skyW)"/>
+      <rect class="summer" width="640" height="262" fill="url(#skyS)"/>
       <!-- seasons -->
       <g class="winter">
-        <g class="ink thin"><path d="M70 260V170M70 200L48 176M70 190L92 160M70 220L95 205M70 175L60 150M92 160L100 145"/><path d="M130 260V195M130 215L115 198M130 205L146 185M146 185L150 172"/><path d="M545 260V180M545 205L525 185M545 195L568 170M545 225L566 212M568 170L575 155"/></g>
         <g id="snow" fill="#9fb3c4"></g>
-      </g>
-      <g class="summer">
-        <circle cx="215" cy="72" r="18" fill="#fbefc9" stroke="#c8901a" stroke-width="1.6"/>
-        <g stroke="#c8901a" stroke-width="1.6" stroke-linecap="round"><path d="M215 42V48M215 96V102M185 72H191M239 72H245M194 51L198 55M232 89L236 93M236 51L232 55M198 89L194 93"/></g>
-        <g class="ink thin" fill="#e6efd9"><path d="M545 260V200"/><circle cx="545" cy="182" r="28" fill="#e6efd9"/><circle cx="527" cy="196" r="18" fill="#e6efd9"/><circle cx="565" cy="198" r="17" fill="#e6efd9"/><path d="M130 260V215"/><circle cx="130" cy="202" r="18" fill="#e6efd9"/></g>
       </g>
       <!-- ground -->
       <rect x="0" y="262" width="640" height="68" fill="#f3ecdf"/><rect x="0" y="262" width="640" height="68" fill="url(#hatch)" opacity=".55"/>
@@ -204,7 +200,7 @@
 </section>
 
 </div>
-<script src="assets/home.js?v=9"></script>
+<script src="assets/home.js?v=10"></script>
 </main>
 
 <footer>
@@ -224,7 +220,7 @@
   <a class="btn btn-line" href="tel:+15186333308" style="color:var(--ink)">Call</a>
   <a class="btn btn-heat" href="book.html">Book service</a>
 </div>
-<script src="assets/config.js?v=9"></script>
-<script src="assets/site.js?v=9"></script>
+<script src="assets/config.js?v=10"></script>
+<script src="assets/site.js?v=10"></script>
 </body>
 </html>

@@ -200,7 +200,7 @@
     cv = document.createElement('canvas'); cv.id = 'wx'; cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv);
     ctx = cv.getContext('2d');
     sun = document.createElement('div'); sun.className = 'wx-sun'; sun.setAttribute('aria-hidden', 'true');
-    sun.innerHTML = '<div class="rays"></div><div class="rays b"></div><div class="disc"></div><i class="flare f1"></i><i class="flare f2"></i><i class="flare f3"></i>';
+    sun.innerHTML = '<div class="bloom"></div><div class="rays"></div><div class="rays b"></div><div class="disc"></div><i class="flare f1"></i><i class="flare f2"></i><i class="flare f3"></i>';
     document.body.appendChild(sun);
     sprites = [sprite(2.6, false), sprite(4.2, false), sprite(6, false), sprite(9, true), sprite(13, true)];
     resize(); addEventListener('resize', resize);

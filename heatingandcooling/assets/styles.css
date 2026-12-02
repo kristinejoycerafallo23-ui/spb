@@ -351,20 +351,21 @@ main > section.section[style*="padding-top:0"]{padding-top:clamp(56px,8vw,96px)!
 /* ---------- Weather: snow and sun across the whole page ---------- */
 #wx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45;opacity:0;transition:opacity 1.2s ease}
 #wx.on{opacity:1}
-.wx-sun{position:fixed;inset:0;pointer-events:none;z-index:51;opacity:0;transition:opacity 1.6s ease;overflow:hidden}
+.wx-sun{position:fixed;inset:0;pointer-events:none;z-index:44;opacity:0;transition:opacity 1.8s ease;overflow:hidden}
 .wx-sun.on{opacity:1}
-.wx-sun::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 100% 0%,rgba(255,196,92,.20),rgba(255,214,140,.08) 38%,transparent 65%)}
-.wx-sun .disc{position:absolute;right:-90px;top:-70px;width:300px;height:300px;border-radius:50%;
-  background:radial-gradient(circle,#fffdf3 0%,#fff3c4 18%,rgba(255,214,110,.75) 30%,rgba(255,190,80,.28) 48%,rgba(255,180,70,0) 70%);filter:blur(2px)}
-.wx-sun .rays{position:absolute;right:-620px;top:-620px;width:1300px;height:1300px;border-radius:50%;
-  background:repeating-conic-gradient(from 0deg,rgba(255,206,110,.16) 0deg 4deg,rgba(255,206,110,0) 4deg 13deg,rgba(255,226,160,.10) 13deg 15deg,rgba(255,206,110,0) 15deg 24deg);
-  -webkit-mask:radial-gradient(circle,#000 8%,rgba(0,0,0,.55) 30%,transparent 62%);mask:radial-gradient(circle,#000 8%,rgba(0,0,0,.55) 30%,transparent 62%);
-  animation:wxSpin 90s linear infinite;filter:blur(1.5px)}
-.wx-sun .rays.b{animation-duration:140s;animation-direction:reverse;opacity:.7;transform:rotate(7deg)}
-.wx-sun .flare{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,220,140,.22),rgba(255,220,140,0) 70%)}
-.wx-sun .flare.f1{width:90px;height:90px;right:30%;top:26%}
-.wx-sun .flare.f2{width:40px;height:40px;right:44%;top:40%;background:radial-gradient(circle,rgba(160,200,255,.18),rgba(160,200,255,0) 70%)}
-.wx-sun .flare.f3{width:150px;height:150px;right:58%;top:58%;opacity:.6}
+.wx-sun::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 70% at calc(100% - 70px) 120px,rgba(255,214,140,.16),rgba(255,226,170,.06) 45%,transparent 75%)}
+.wx-sun .disc{position:absolute;right:-30px;top:30px;width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle,#fff 0%,#fffdf6 9%,rgba(255,246,214,.9) 15%,rgba(255,224,150,.45) 30%,rgba(255,206,120,.16) 50%,rgba(255,200,110,0) 70%)}
+.wx-sun .bloom{position:absolute;right:-260px;top:-200px;width:660px;height:660px;border-radius:50%;background:radial-gradient(circle,rgba(255,232,180,.35),rgba(255,222,160,.12) 35%,rgba(255,220,150,0) 65%)}
+.wx-sun .rays{position:absolute;right:-570px;top:-470px;width:1200px;height:1200px;border-radius:50%;
+  background:conic-gradient(from 10deg,rgba(255,236,190,0) 0deg,rgba(255,236,190,.22) 6deg,rgba(255,236,190,0) 14deg,rgba(255,236,190,0) 31deg,rgba(255,236,190,.16) 36deg,rgba(255,236,190,0) 44deg,rgba(255,236,190,0) 70deg,rgba(255,236,190,.2) 77deg,rgba(255,236,190,0) 86deg,rgba(255,236,190,0) 118deg,rgba(255,236,190,.14) 123deg,rgba(255,236,190,0) 131deg,rgba(255,236,190,0) 160deg,rgba(255,236,190,.2) 168deg,rgba(255,236,190,0) 177deg,rgba(255,236,190,0) 205deg,rgba(255,236,190,.15) 211deg,rgba(255,236,190,0) 220deg,rgba(255,236,190,0) 262deg,rgba(255,236,190,.2) 270deg,rgba(255,236,190,0) 279deg,rgba(255,236,190,0) 310deg,rgba(255,236,190,.16) 316deg,rgba(255,236,190,0) 325deg,rgba(255,236,190,0) 360deg);
+  -webkit-mask:radial-gradient(circle,#000 4%,rgba(0,0,0,.5) 25%,transparent 55%);mask:radial-gradient(circle,#000 4%,rgba(0,0,0,.5) 25%,transparent 55%);
+  filter:blur(6px);animation:wxSpin 160s linear infinite}
+.wx-sun .rays.b{animation-duration:230s;animation-direction:reverse;opacity:.6;transform:rotate(20deg)}
+.wx-sun .flare{position:absolute;border-radius:50%;mix-blend-mode:screen}
+.wx-sun .flare.f1{width:70px;height:70px;right:24%;top:32%;background:radial-gradient(circle,rgba(255,230,170,.16) 40%,rgba(255,230,170,0) 70%)}
+.wx-sun .flare.f2{width:26px;height:26px;right:38%;top:46%;background:radial-gradient(circle,rgba(190,225,255,.22),rgba(190,225,255,0) 70%)}
+.wx-sun .flare.f3{width:120px;height:120px;right:52%;top:62%;background:radial-gradient(circle,rgba(255,235,200,0) 55%,rgba(255,220,160,.12) 68%,rgba(255,220,160,0) 74%)}
 @keyframes wxSpin{to{transform:rotate(360deg)}}
-@media (max-width:700px){.wx-sun .disc{width:200px;height:200px;right:-80px;top:-80px}.wx-sun .rays{width:900px;height:900px;right:-430px;top:-430px}}
+@media (max-width:700px){.wx-sun .disc{width:150px;height:150px;right:-40px;top:40px}.wx-sun .rays{width:800px;height:800px;right:-380px;top:-300px}.wx-sun .bloom{width:420px;height:420px;right:-180px;top:-120px}}
 @media (prefers-reduced-motion: reduce){#wx{display:none}.wx-sun .rays{animation:none}}
