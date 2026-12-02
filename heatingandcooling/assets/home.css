@@ -141,3 +141,4 @@
 [data-s="6"] .roomair{opacity:1}[data-s="6"] .roomair path{stroke:#3c7ab0}
 .ra{stroke-dasharray:4 4;animation:fl 1s linear infinite}
 #soilGlow{opacity:.35}
+.duct,.roomair{filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1px #fff)}
