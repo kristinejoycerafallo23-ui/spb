@@ -279,7 +279,7 @@
 .ro-bar.hs-cold i{background:linear-gradient(90deg,#9cc8f2,#2f8fe8)}
 .ro-bar.cool i{background:linear-gradient(90deg,#9cc8f2,#2f8fe8)}
 .ro-bar.warm i,.ro-bar.hot i{background:linear-gradient(90deg,#ffd76a,#ff9f1c)}
-.ro-bar.earth i{background:linear-gradient(90deg,#d9b46a,#9c6f24)}
+.ro-bar.gnd i{background:linear-gradient(90deg,#d9b46a,#9c6f24)}
 .ro-n{margin:10px 0 0!important;font-size:.82rem!important;color:#5d6670}
 .ro-n b{color:#032b4a}
 .ro-loop svg{display:block;width:100%;height:auto}
@@ -306,3 +306,20 @@
 /* flying house */
 .nh-fly{position:fixed;z-index:40;height:auto;pointer-events:none;display:none;filter:drop-shadow(0 0 calc(44px * var(--g,1)) rgba(255,190,90,calc(.35 * var(--g,1)))) drop-shadow(0 10px 14px rgba(3,43,74,.25))}
 #scene.nohouse .hph{visibility:hidden}
+/* even rhythm: every step gets the same breathing room, content never touches the next step */
+.hs-step{min-height:0!important;justify-content:flex-start;padding:clamp(64px,13vh,130px) 0}
+.hs-step::before{top:calc(clamp(64px,13vh,130px) + 14px);margin-top:0}
+.ro{max-width:340px;margin-top:16px;padding:12px 14px 10px;border-radius:14px;box-shadow:0 12px 28px -24px rgba(3,43,74,.4)}
+.ro-h{margin-bottom:6px!important;font-size:.62rem!important}
+.ro-row{grid-template-columns:104px 1fr 42px;margin:6px 0;font-size:.74rem}
+.ro-row b{font-size:.85rem}
+.ro-bar{height:7px}
+.ro-loop svg{max-height:44px}
+.ro-units{gap:10px}.ro-bolt{width:34px;height:34px;font-size:1rem;border-radius:9px}
+.ro-fl i{width:20px;height:26px;clip-path:path("M10 0C15 7 20 11 20 17A10 9 0 0 1 0 17C0 12 3 9 5 6C6 10 8 11 9 11C8 7 8 3 10 0Z")}
+.ro-n{font-size:.76rem!important;margin-top:6px!important}
+.ro-chain span{padding:6px 8px;font-size:.74rem}
+.hs-step .hs-tag{margin-top:12px}
+@media(max-width:900px){.hs-step{padding:44px 0}}
+.ro-chain{flex-wrap:nowrap;gap:6px}.ro-chain i{min-width:12px}
+.hs-step h2{margin-top:10px}
