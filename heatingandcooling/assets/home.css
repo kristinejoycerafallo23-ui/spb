@@ -323,3 +323,4 @@
 @media(max-width:900px){.hs-step{padding:44px 0}}
 .ro-chain{flex-wrap:nowrap;gap:6px}.ro-chain i{min-width:12px}
 .hs-step h2{margin-top:10px}
+.nh-price{margin:14px 0 0;font-size:.85rem;color:#c9d6e1;position:relative;z-index:2}.nh-price b{color:#ffc233;font-weight:600}
