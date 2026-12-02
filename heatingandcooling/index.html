@@ -17,9 +17,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="assets/styles.css?v=12">
+<link rel="stylesheet" href="assets/styles.css?v=13">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HVACBusiness", "name": "Saratoga Premier Heating and Cooling", "telephone": "+1-518-633-3308", "email": "sales@saratogapremierbuilders.com", "logo": "https://saratogapremierbuilders.com/heatingandcooling/assets/app-icon-512.png", "url": "https://saratogapremierbuilders.com/heatingandcooling/", "address": {"@type": "PostalAddress", "streetAddress": "3031 State Route 40", "addressLocality": "Greenwich", "addressRegion": "NY", "postalCode": "12834", "addressCountry": "US"}, "areaServed": ["Saratoga County, NY", "New York Capital Region"], "parentOrganization": {"@type": "Organization", "name": "Saratoga Premier Builders", "url": "https://saratogapremierbuilders.com/"}, "makesOffer": {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Geothermal heat pump installation and service"}}}</script>
-<link rel="stylesheet" href="assets/home.css?v=12">
+<link rel="stylesheet" href="assets/home.css?v=13">
 </head>
 <body>
 <header class="top">
@@ -70,6 +70,11 @@
         <linearGradient id="soilT" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3c7ab0" stop-opacity=".18"/><stop offset=".5" stop-color="#e8b321" stop-opacity=".0"/><stop offset="1" stop-color="#e8b321" stop-opacity=".28"/></linearGradient>
         <radialGradient id="warm"><stop offset="0" stop-color="#e8b321" stop-opacity=".55"/><stop offset="1" stop-color="#e8b321" stop-opacity="0"/></radialGradient>
         <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="3" dy="5" stdDeviation="4" flood-color="#032b4a" flood-opacity=".18"/></filter>
+        <linearGradient id="skyWin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9cddd"/><stop offset=".55" stop-color="#dde7ef"/><stop offset="1" stop-color="#f4f6f8"/></linearGradient>
+        <linearGradient id="skySum" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd0f0"/><stop offset=".6" stop-color="#d9eef8"/><stop offset="1" stop-color="#fbf3df"/></linearGradient>
+        <radialGradient id="sunG"><stop offset="0" stop-color="#fffdf2"/><stop offset=".18" stop-color="#fff1b8"/><stop offset=".4" stop-color="#ffd97a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd97a" stop-opacity="0"/></radialGradient>
+        <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+        <filter id="soft2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.2"/></filter>
         <linearGradient id="skyS" x1="1" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#fde9b8" stop-opacity=".75"/><stop offset=".6" stop-color="#fbf3df" stop-opacity=".25"/><stop offset="1" stop-color="#faf8f3" stop-opacity="0"/></linearGradient>
         <linearGradient id="skyW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe8f0" stop-opacity=".7"/><stop offset="1" stop-color="#faf8f3" stop-opacity="0"/></linearGradient>
         <marker id="ag" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#c8901a"/></marker>
@@ -77,7 +82,21 @@
         <marker id="tk" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 4H8" stroke="#032b4a" stroke-width="1.2"/></marker>
       </defs>
       <rect width="640" height="600" fill="url(#grid)"/><rect width="640" height="600" fill="url(#grid5)"/><rect class="winter" width="640" height="262" fill="url(#skyW)"/>
-      <rect class="summer" width="640" height="262" fill="url(#skyS)"/>
+      <!-- season skies -->
+      <g class="winter">
+        <rect width="640" height="264" fill="url(#skyWin)"/>
+        <path d="M0 232Q70 206 150 222T300 214T450 220T640 210V264H0Z" fill="#eef3f7"/>
+        <path d="M0 246Q90 226 190 240T380 236T640 232V264H0Z" fill="#fff"/>
+        <g fill="#fff" opacity=".9" filter="url(#soft2)"><circle cx="60" cy="40" r="2"/><circle cx="140" cy="90" r="1.6"/><circle cx="250" cy="30" r="2.2"/><circle cx="420" cy="80" r="1.8"/><circle cx="560" cy="120" r="2"/><circle cx="600" cy="60" r="1.5"/><circle cx="80" cy="160" r="1.7"/><circle cx="500" cy="180" r="1.6"/></g>
+      </g>
+      <g class="summer">
+        <rect width="640" height="264" fill="url(#skySum)"/>
+        <g class="sunR" transform="translate(110 70)"><g class="rot"><path d="M0 0L-8 -150L8 -150ZM0 0L150 -8L150 8ZM0 0L8 150L-8 150ZM0 0L-150 8L-150 -8ZM0 0L-112 -100L-100 -112ZM0 0L100 -112L112 -100ZM0 0L112 100L100 112ZM0 0L-100 112L-112 100Z" fill="#fff3c4" opacity=".35"/></g><circle r="70" fill="url(#sunG)"/><circle r="17" fill="#fffbe8"/></g>
+        <g class="cloud" fill="#fff" opacity=".9" filter="url(#soft)"><ellipse cx="420" cy="70" rx="46" ry="14"/><ellipse cx="445" cy="60" rx="26" ry="14"/><ellipse cx="400" cy="62" rx="20" ry="11"/></g>
+        <g class="cloud c2" fill="#fff" opacity=".75" filter="url(#soft)"><ellipse cx="250" cy="40" rx="34" ry="10"/><ellipse cx="266" cy="33" rx="18" ry="10"/></g>
+        <path d="M0 230Q80 204 170 220T330 212T480 218T640 206V264H0Z" fill="#cfe3b8"/>
+        <path d="M0 246Q90 228 200 242T400 236T640 232V264H0Z" fill="#a9cf86"/>
+      </g>
       <!-- seasons -->
       <g class="winter">
         <g id="snow" fill="#9fb3c4"></g>
@@ -200,7 +219,7 @@
 </section>
 
 </div>
-<script src="assets/home.js?v=12"></script>
+<script src="assets/home.js?v=13"></script>
 </main>
 
 <footer>
@@ -220,7 +239,7 @@
   <a class="btn btn-line" href="tel:+15186333308" style="color:var(--ink)">Call</a>
   <a class="btn btn-heat" href="book.html">Book service</a>
 </div>
-<script src="assets/config.js?v=12"></script>
-<script src="assets/site.js?v=12"></script>
+<script src="assets/config.js?v=13"></script>
+<script src="assets/site.js?v=13"></script>
 </body>
 </html>

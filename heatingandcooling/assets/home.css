@@ -5,7 +5,13 @@
 .hs h1,.hs h2,.hs h3{font-weight:500}
 .hs-story{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;padding-top:0}
 .hs-stage{position:sticky;top:72px;height:calc(100svh - 72px);display:flex;align-items:center;order:2}
-.hs-sheet{width:100%;position:relative;border:1.5px solid var(--navy);background:#faf8f3;box-shadow:8px 8px 0 var(--sand)}
+.hs-sheet{width:100%;position:relative;border-radius:30px;overflow:hidden;background:#faf8f3;isolation:isolate;
+  box-shadow:0 0 0 6px #fff,0 0 0 7px rgba(3,43,74,.18),0 30px 60px -30px rgba(2,29,48,.45),0 0 60px -10px rgba(120,170,215,.55);transition:box-shadow 1.2s ease}
+.hs-sheet::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;transition:opacity 1.2s;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.9),inset 0 0 40px 6px rgba(225,238,248,.95);
+  background:radial-gradient(90px 70px at 0 0,rgba(255,255,255,.95),transparent 70%),radial-gradient(90px 70px at 100% 0,rgba(255,255,255,.95),transparent 70%),radial-gradient(120px 50px at 0 100%,rgba(255,255,255,.6),transparent 70%),radial-gradient(120px 50px at 100% 100%,rgba(255,255,255,.6),transparent 70%)}
+.hs-sheet:has([data-s="6"]){box-shadow:0 0 0 6px #fff,0 0 0 7px rgba(200,144,26,.35),0 30px 60px -30px rgba(2,29,48,.45),0 0 70px -6px rgba(255,200,90,.6)}
+.hs-sheet:has([data-s="6"])::after{opacity:0}
 .hs-sheet svg{display:block;width:100%;height:auto;max-height:calc(100svh - 150px)}
 .hs-steps{order:1;position:relative;padding:6vh 0 22vh 34px}
 .hs-rail{position:absolute;left:6px;top:8vh;bottom:24vh;width:1.5px;background:var(--sand)}
@@ -186,3 +192,8 @@
 .duct,.roomair{filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1px #fff)}
 
 @media (prefers-reduced-motion: reduce){.hs-more a,.hs-spec .hs-c{opacity:1!important;transform:none!important}.hs-more .ck{stroke-dashoffset:0}.hs-spec .hs-c,.hs-spec .ic,.hs-spec .hs-grid::after,.hs-more .spin,.hs-more .wv,.hs-more .cardm{animation:none!important}}
+
+.sunR .rot{animation:spin 60s linear infinite}
+.cloud{animation:drift 18s ease-in-out infinite alternate}.cloud.c2{animation-duration:24s;animation-delay:-6s}
+@keyframes drift{from{transform:translateX(-14px)}to{transform:translateX(18px)}}
+@keyframes spin{to{transform:rotate(360deg)}}

@@ -323,10 +323,10 @@ main > section.section[style*="padding-top:0"]{padding-top:clamp(56px,8vw,96px)!
 .band .hl,.hs-end .hl{color:#fff;background:linear-gradient(transparent 60%,rgba(232,179,33,.4) 60%)}
 .hs-spec .hl{background:none;padding:0}.hs-spec .hl{color:#e8b321;font-weight:500}
 /* Labels as soft pills instead of underlines */
-.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 13px 6px 11px;border-radius:999px;background:rgba(232,179,33,.14);border:1px solid rgba(139,111,71,.18);line-height:1.2!important;letter-spacing:.12em!important}
-.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:#e8b321;box-shadow:0 0 0 3px rgba(232,179,33,.25);flex:none}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:#032b4a;border:1px solid #032b4a;color:#fff!important;box-shadow:0 6px 14px -8px rgba(2,29,48,.6);line-height:1.2!important;letter-spacing:.12em!important}
+.eyebrow::before{content:none!important;display:none!important}
 .eyebrow::after{content:none!important;display:none!important}
-.band .eyebrow,.hs-end .eyebrow,.welcome .eyebrow{background:rgba(232,179,33,.12);border-color:rgba(232,179,33,.3)}
+.band .eyebrow,.hs-end .eyebrow,.welcome .eyebrow,.calc .eyebrow,#savings .eyebrow{background:#8b6f47;border-color:#8b6f47;color:#fff!important}
 @media(min-width:700px){.eyebrow{white-space:nowrap}}
 .eyebrow{max-width:none!important;align-self:flex-start}
 @media(min-width:700px){.eyebrow{width:max-content}}
@@ -442,3 +442,4 @@ main > section.section[style*="padding-top:0"]{padding-top:clamp(56px,8vw,96px)!
 @media (max-width:600px){.sv{grid-template-columns:1fr}.sv-geo{grid-column:auto}.sv-geo img{width:86%}}
 @media (prefers-reduced-motion: reduce){.sv-card *{animation:none!important}.sv-maint .list .tk{stroke-dashoffset:0}}
 @keyframes spin{to{transform:rotate(360deg)}}
+.wx-sun .disc,.wx-sun .rays,.wx-sun .flare{display:none}
