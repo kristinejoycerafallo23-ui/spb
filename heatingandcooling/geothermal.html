@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="assets/styles.css?v=8">
+<link rel="stylesheet" href="assets/styles.css?v=9">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HVACBusiness", "name": "Saratoga Premier Heating and Cooling", "telephone": "+1-518-633-3308", "email": "sales@saratogapremierbuilders.com", "logo": "https://saratogapremierbuilders.com/heatingandcooling/assets/app-icon-512.png", "url": "https://saratogapremierbuilders.com/heatingandcooling/", "address": {"@type": "PostalAddress", "streetAddress": "3031 State Route 40", "addressLocality": "Greenwich", "addressRegion": "NY", "postalCode": "12834", "addressCountry": "US"}, "areaServed": ["Saratoga County, NY", "New York Capital Region"], "parentOrganization": {"@type": "Organization", "name": "Saratoga Premier Builders", "url": "https://saratogapremierbuilders.com/"}, "makesOffer": {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Geothermal heat pump installation and service"}}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does geothermal cost?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on your home and the loop type. Your free assessment includes a written estimate with available rebates and credits."}}, {"@type": "Question", "name": "Will it keep my home warm in a Saratoga winter?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The ground below the frost line stays near 50\u00b0F no matter the air temperature, so output stays steady on the coldest nights."}}, {"@type": "Question", "name": "How long do the systems last?", "acceptedAnswer": {"@type": "Answer", "text": "Indoor heat pumps typically last 20 to 25 years. The buried loop often lasts 50 years or more."}}, {"@type": "Question", "name": "Does drilling ruin my yard?", "acceptedAnswer": {"@type": "Answer", "text": "Vertical loops need only a small area. We restore the site when the work is done."}}]}</script>
 </head>
@@ -38,22 +38,33 @@
     <div class="top-cta">
       <a class="phone" href="tel:+15186333308" style="text-decoration:none">518-633-3308</a>
       <a class="btn btn-heat" href="book.html">Book service</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><span></span><span></span><span></span></button>
     </div>
   </div>
+  <nav class="mnav" id="mnav" aria-label="Menu" hidden>
+    <a href="index.html">Home</a>
+    <a href="geothermal.html" aria-current="page">Geothermal</a>
+    <a href="services.html">Services</a>
+    <a href="care-plans.html">Care plans</a>
+    <a href="contact.html">Contact</a>
+    <a href="pay.html">Pay my bill</a>
+    <a href="book.html">Book service</a>
+    <a class="mnav-tel" href="tel:+15186333308">Call 518-633-3308</a>
+  </nav>
 </header>
 
 <main>
   <section class="hero" id="geothermal">
     <div class="wrap">
       <div>
-        <p class="eyebrow">Geothermal specialists · Saratoga County</p>
-        <h1 style="margin-top:14px">Heat and cool your home with <em>the earth beneath it.</em></h1>
+        <p class="eyebrow">Geothermal heat pumps</p>
+        <h1 style="margin-top:14px">Geothermal heating and cooling <em>for Saratoga County homes.</em></h1>
         <p class="lead">Six feet under Saratoga, the ground stays <strong class="hl">near 50°F all year</strong>, through January cold snaps and August heat. A geothermal heat pump uses that steady temperature to warm your home in winter and cool it in summer, with <strong class="hl">no oil or propane deliveries</strong>.</p>
         <div class="cta-row">
           <a class="btn btn-heat" href="book.html">Get a free geothermal assessment</a>
           <a class="btn btn-line" href="geothermal.html#savings">See what you could save</a>
         </div>
-        <p class="hero-note">Call <a href="tel:+15186333308">518-633-3308</a>. Already have geothermal? <a href="care-plans.html#customers">Book maintenance or pay a bill</a>.</p>
+        <p class="hero-note">Call <a href="tel:+15186333308">518-633-3308</a>. Already have geothermal? <a href="book.html">Book maintenance</a> or <a href="pay.html">pay a bill</a>.</p>
       </div>
 
       <figure class="earth rise" id="earth" data-season="winter" style="margin:0">
@@ -222,7 +233,7 @@
   <a class="btn btn-line" href="tel:+15186333308" style="color:var(--ink)">Call</a>
   <a class="btn btn-heat" href="book.html">Book service</a>
 </div>
-<script src="assets/config.js?v=8"></script>
-<script src="assets/site.js?v=8"></script>
+<script src="assets/config.js?v=9"></script>
+<script src="assets/site.js?v=9"></script>
 </body>
 </html>

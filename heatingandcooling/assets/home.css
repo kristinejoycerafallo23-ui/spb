@@ -74,7 +74,8 @@
 @media(max-width:900px){
  .hs-story{grid-template-columns:1fr;gap:0}
  .hs-stage{order:1;top:72px;height:auto;z-index:3;padding:10px 0;background:var(--cream)}
- .hs-sheet svg{max-height:46svh}
+ .hs-sheet svg{max-height:36svh}
+ .hs-step.hs-first h1{font-size:1.75rem;max-width:none}
  .hs-steps{order:2;padding:4vh 0 16vh 28px}
  .hs-step{min-height:42vh}
  .hs-step.hs-first{min-height:auto;padding:20px 0 40px}

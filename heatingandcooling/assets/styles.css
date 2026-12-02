@@ -330,3 +330,41 @@ main > section.section[style*="padding-top:0"]{padding-top:clamp(56px,8vw,96px)!
 @media(min-width:700px){.eyebrow{white-space:nowrap}}
 .eyebrow{max-width:none!important;align-self:flex-start}
 @media(min-width:700px){.eyebrow{width:max-content}}
+
+/* ---------- Mobile menu ---------- */
+.menu-btn{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:4px;background:var(--surface);cursor:pointer;padding:0;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.menu-btn span{display:block;width:18px;height:1.6px;background:var(--ink);border-radius:2px;transition:transform .3s ease,opacity .2s ease}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(6.6px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-6.6px) rotate(-45deg)}
+.mnav{display:none}
+@media (max-width:1100px){
+  .menu-btn{display:inline-flex}
+  .mnav:not([hidden]){display:flex;flex-direction:column;position:absolute;left:0;right:0;top:100%;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 24px 40px -24px rgba(2,29,48,.35);padding:8px 20px 20px;max-height:calc(100svh - 72px);overflow:auto;animation:mnavIn .25s ease}
+  .mnav a{display:block;padding:14px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font:500 1rem var(--display)}
+  .mnav a[aria-current="page"]{color:var(--bronze)}
+  .mnav a.mnav-tel{border:0;margin-top:10px;color:var(--bronze);font-weight:600}
+}
+@media (max-width:560px){.top-cta .btn-heat{display:none}}
+@keyframes mnavIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+/* ---------- Weather: snow and sun across the whole page ---------- */
+#wx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45;opacity:0;transition:opacity 1.2s ease}
+#wx.on{opacity:1}
+.wx-sun{position:fixed;inset:0;pointer-events:none;z-index:51;opacity:0;transition:opacity 1.6s ease;overflow:hidden}
+.wx-sun.on{opacity:1}
+.wx-sun::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 100% 0%,rgba(255,196,92,.20),rgba(255,214,140,.08) 38%,transparent 65%)}
+.wx-sun .disc{position:absolute;right:-90px;top:-70px;width:300px;height:300px;border-radius:50%;
+  background:radial-gradient(circle,#fffdf3 0%,#fff3c4 18%,rgba(255,214,110,.75) 30%,rgba(255,190,80,.28) 48%,rgba(255,180,70,0) 70%);filter:blur(2px)}
+.wx-sun .rays{position:absolute;right:-620px;top:-620px;width:1300px;height:1300px;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,rgba(255,206,110,.16) 0deg 4deg,rgba(255,206,110,0) 4deg 13deg,rgba(255,226,160,.10) 13deg 15deg,rgba(255,206,110,0) 15deg 24deg);
+  -webkit-mask:radial-gradient(circle,#000 8%,rgba(0,0,0,.55) 30%,transparent 62%);mask:radial-gradient(circle,#000 8%,rgba(0,0,0,.55) 30%,transparent 62%);
+  animation:wxSpin 90s linear infinite;filter:blur(1.5px)}
+.wx-sun .rays.b{animation-duration:140s;animation-direction:reverse;opacity:.7;transform:rotate(7deg)}
+.wx-sun .flare{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,220,140,.22),rgba(255,220,140,0) 70%)}
+.wx-sun .flare.f1{width:90px;height:90px;right:30%;top:26%}
+.wx-sun .flare.f2{width:40px;height:40px;right:44%;top:40%;background:radial-gradient(circle,rgba(160,200,255,.18),rgba(160,200,255,0) 70%)}
+.wx-sun .flare.f3{width:150px;height:150px;right:58%;top:58%;opacity:.6}
+@keyframes wxSpin{to{transform:rotate(360deg)}}
+@media (max-width:700px){.wx-sun .disc{width:200px;height:200px;right:-80px;top:-80px}.wx-sun .rays{width:900px;height:900px;right:-430px;top:-430px}}
+@media (prefers-reduced-motion: reduce){#wx{display:none}.wx-sun .rays{animation:none}}
