@@ -134,6 +134,10 @@
   }
   .logo span{color:var(--brass); font-weight:500;}
   .logo-icon{height:32px; width:auto; display:block;}
+  /* keep SARATOGA PREMIER BUILDERS on one line */
+  .logo{gap:0; white-space:nowrap; flex-shrink:0;}
+  .logo-icon{margin-right:10px;}
+  .logo span{margin-left:.32em; white-space:nowrap;}
   nav.main-nav{display:flex; gap:clamp(16px,2vw,30px); align-items:center;}
   nav.main-nav a{
     font-size:14px; font-weight:500; color:var(--navy); white-space:nowrap;
