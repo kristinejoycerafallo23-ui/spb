@@ -154,20 +154,22 @@
   .nav-toggle span::after{position:absolute; top:7px;}
 
   .nav-inner{gap:24px;}
-  @media (min-width:901px) and (max-width:1180px){
+  @media (min-width:901px){
     nav.main-nav{gap:14px;}
     nav.main-nav a{font-size:13px;}
     .nav-cta .btn-primary{padding:10px 14px; font-size:12.5px;}
     .logo{font-size:14px; white-space:nowrap; flex-shrink:0;}
   }
-  @media (min-width:901px) and (max-width:1060px){
+  @media (min-width:901px) and (max-width:1200px){
     nav.main-nav{gap:11px;}
     nav.main-nav a{font-size:12.5px;}
     .logo-icon{height:26px;}
     .logo{font-size:13px; gap:7px;}
   }
-  @media (min-width:901px) and (max-width:990px){
+  @media (min-width:901px) and (max-width:1080px){
     .nav-cta .btn-primary{display:none;}
+    nav.main-nav{gap:9px;}
+    nav.main-nav a{font-size:12px;}
   }
 
   @media (max-width:900px){
